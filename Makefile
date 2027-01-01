@@ -21,8 +21,11 @@ stop :
 remove : 
 	docker rm $(NAME)-$(VER)
 
-push:
-	docker push $(NAME)-$(VER):latest snmatt/sndev:$(NAME)-$(VER)
+tag:
+	docker tag $(NAME)-$(VER):latest $(REPO):$(NAME)-$(VER)
+
+push: tag
+	docker push $(REPO):$(NAME)-$(VER)
 
 run :
 	docker run -d \
